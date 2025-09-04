@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "AI Studio Prompt Manager",
+  "version": "1.0",
+  "description": "Adds a button to Google AI Studio to manage and insert custom system prompts.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://aistudio.google.com/*"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [],
+      "matches": ["https://aistudio.google.com/*"]
+    }
+  ]
+}

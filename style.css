@@ -1,0 +1,489 @@
+/* --- Common Variables (Adapt these if AI Studio's core colors change) --- */
+:root {
+    /* Light Theme Colors */
+    --aipm-light-bg: #ffffff;
+    --aipm-light-text: #3c4043;
+    --aipm-light-text-secondary: #5f6368;
+    --aipm-light-border: #dadce0;
+    --aipm-light-border-strong: #e0e0e0;
+    --aipm-light-input-bg: #ffffff;
+    --aipm-light-input-text: #202124;
+    --aipm-light-button-bg: #f1f3f4;
+    --aipm-light-button-hover-bg: #e8eaed;
+    --aipm-light-button-primary-bg: #1a73e8;
+    --aipm-light-button-primary-text: #ffffff;
+    --aipm-light-button-primary-hover-bg: #185abc;
+    --aipm-light-button-secondary-bg: #f8f9fa;
+    --aipm-light-button-secondary-text: #3c4043;
+    --aipm-light-button-secondary-border: #dadce0;
+    --aipm-light-button-secondary-hover-bg: #f1f3f4;
+    --aipm-light-button-insert-bg: #e8f0fe;
+    --aipm-light-button-insert-text: #174ea6;
+    --aipm-light-button-insert-border: #d2e3fc;
+    --aipm-light-button-insert-hover-bg: #d2e3fc;
+    --aipm-light-button-delete-bg: #fce8e6;
+    --aipm-light-button-delete-text: #a50e0e;
+    --aipm-light-button-delete-border: #fcc6c0;
+    --aipm-light-button-delete-hover-bg: #fcc6c0;
+
+
+    /* Dark Theme Colors */
+    --aipm-dark-bg: #202124; /* Main dark bg */
+    --aipm-dark-text: #e8eaed; /* Light text on dark */
+    --aipm-dark-text-secondary: #bdc1c6; /* Slightly dimmer text */
+    --aipm-dark-border: #5f6368; /* Darker borders */
+    --aipm-dark-border-strong: #3c4043; /* Even darker borders */
+    --aipm-dark-input-bg: #303134; /* Input field bg */
+    --aipm-dark-input-text: #e8eaed; /* Input text */
+    --aipm-dark-button-bg: #303134; /* Default button bg */
+    --aipm-dark-button-hover-bg: #3c4043; /* Default button hover */
+    --aipm-dark-button-primary-bg: #8ab4f8; /* Primary button bg (lighter blue) */
+    --aipm-dark-button-primary-text: #202124; /* Dark text on light blue */
+    --aipm-dark-button-primary-hover-bg: #aecbfa; /* Lighter primary hover */
+    --aipm-dark-button-secondary-bg: #3c4043;
+    --aipm-dark-button-secondary-text: #e8eaed;
+    --aipm-dark-button-secondary-border: #5f6368;
+    --aipm-dark-button-secondary-hover-bg: #5f6368;
+    --aipm-dark-button-insert-bg: #373f51; /* Darker blue variants */
+    --aipm-dark-button-insert-text: #aecbfa;
+    --aipm-dark-button-insert-border: #5f6368;
+    --aipm-dark-button-insert-hover-bg: #4a556d;
+    --aipm-dark-button-delete-bg: #5c3330; /* Darker red variants */
+    --aipm-dark-button-delete-text: #f28b82;
+    --aipm-dark-button-delete-border: #5f6368;
+    --aipm-dark-button-delete-hover-bg: #7c433f;
+
+    /* Common */
+    --aipm-focus-ring-color: #1a73e8; /* Often blue, consistent across themes */
+}
+
+/* --- Injected Button --- */
+.aipm-manage-button {
+  margin-left: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+  vertical-align: middle;
+  border: 1px solid var(--aipm-light-border);
+  background-color: var(--aipm-light-button-bg);
+  color: var(--aipm-light-text);
+}
+
+.aipm-manage-button:hover {
+  background-color: var(--aipm-light-button-hover-bg);
+  box-shadow: 0 1px 1px 0 rgba(60,64,67,0.08);
+}
+
+/* Dark Theme: Injected Button */
+body.dark-theme .aipm-manage-button {
+  border-color: var(--aipm-dark-border);
+  background-color: var(--aipm-dark-button-bg);
+  color: var(--aipm-dark-text);
+}
+
+body.dark-theme .aipm-manage-button:hover {
+  background-color: var(--aipm-dark-button-hover-bg);
+  box-shadow: none; /* Dark themes often have less shadow */
+}
+
+
+/* --- Modal --- */
+.aipm-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Slightly darker overlay */
+  z-index: 9998;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.aipm-modal-content {
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+  width: 80%;
+  max-width: 600px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  background-color: var(--aipm-light-bg);
+  color: var(--aipm-light-text);
+  border: 1px solid var(--aipm-light-border-strong); /* Optional subtle border */
+}
+
+/* Dark Theme: Modal Content */
+body.dark-theme .aipm-modal-content {
+    background-color: var(--aipm-dark-bg);
+    color: var(--aipm-dark-text);
+    border-color: var(--aipm-dark-border-strong);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Darker shadow */
+}
+
+.aipm-modal-close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--aipm-light-text-secondary);
+    transition: color 0.2s;
+}
+.aipm-modal-close-button:hover {
+    color: var(--aipm-light-text);
+}
+
+/* Dark Theme: Modal Close Button */
+body.dark-theme .aipm-modal-close-button {
+    color: var(--aipm-dark-text-secondary);
+}
+body.dark-theme .aipm-modal-close-button:hover {
+    color: var(--aipm-dark-text);
+}
+
+.aipm-modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 500;
+  padding-bottom: 10px;
+  transition: color 0.2s, border-color 0.2s;
+  color: var(--aipm-light-text);
+  border-bottom: 1px solid var(--aipm-light-border-strong);
+}
+
+/* Dark Theme: Modal Title */
+body.dark-theme .aipm-modal-content h2 {
+    color: var(--aipm-dark-text);
+    border-bottom-color: var(--aipm-dark-border-strong);
+}
+
+.aipm-modal-section {
+  margin-bottom: 20px;
+}
+
+.aipm-modal-section h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+  color: var(--aipm-light-text-secondary);
+}
+
+/* Dark Theme: Section Titles */
+body.dark-theme .aipm-modal-section h3 {
+    color: var(--aipm-dark-text-secondary);
+}
+
+
+/* --- Prompt List --- */
+.aipm-prompt-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 250px; /* Scrollable list */
+  overflow-y: auto;
+  border-radius: 4px;
+  transition: border-color 0.2s;
+  border: 1px solid var(--aipm-light-border-strong);
+}
+
+/* Dark Theme: Prompt List */
+body.dark-theme .aipm-prompt-list {
+    border-color: var(--aipm-dark-border);
+}
+
+.aipm-prompt-item {
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  transition: border-color 0.2s;
+  border-bottom: 1px solid var(--aipm-light-border-strong);
+}
+
+.aipm-prompt-item:last-child {
+  border-bottom: none;
+}
+
+/* Dark Theme: Prompt Item */
+body.dark-theme .aipm-prompt-item {
+    border-bottom-color: var(--aipm-dark-border);
+}
+body.dark-theme .aipm-prompt-item:last-child {
+    border-bottom-color: transparent; /* No border needed */
+}
+
+.aipm-prompt-item-details {
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.aipm-prompt-label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s;
+    color: var(--aipm-light-text);
+}
+
+/* Dark Theme: Prompt Label */
+body.dark-theme .aipm-prompt-label {
+    color: var(--aipm-dark-text);
+}
+
+.aipm-prompt-text-preview {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    max-width: 300px;
+    transition: color 0.2s;
+    color: var(--aipm-light-text-secondary);
+}
+
+/* Dark Theme: Prompt Preview */
+body.dark-theme .aipm-prompt-text-preview {
+    color: var(--aipm-dark-text-secondary);
+}
+
+.aipm-prompt-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* Common Action Button Style */
+.aipm-prompt-actions button {
+  padding: 3px 6px;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 4px;
+  min-width: 60px;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  border: 1px solid var(--aipm-light-button-secondary-border);
+  background-color: var(--aipm-light-button-secondary-bg);
+  color: var(--aipm-light-button-secondary-text);
+}
+.aipm-prompt-actions button:hover {
+  background-color: var(--aipm-light-button-secondary-hover-bg);
+}
+.aipm-prompt-actions button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Dark Theme: Common Action Button Style */
+body.dark-theme .aipm-prompt-actions button {
+    border-color: var(--aipm-dark-button-secondary-border);
+    background-color: var(--aipm-dark-button-secondary-bg);
+    color: var(--aipm-dark-button-secondary-text);
+}
+body.dark-theme .aipm-prompt-actions button:hover {
+    background-color: var(--aipm-dark-button-secondary-hover-bg);
+}
+body.dark-theme .aipm-prompt-actions button:disabled {
+    opacity: 0.5;
+}
+
+
+/* Specific Action Button Colors */
+.aipm-prompt-actions .aipm-insert-button {
+    background-color: var(--aipm-light-button-insert-bg);
+    border-color: var(--aipm-light-button-insert-border);
+    color: var(--aipm-light-button-insert-text);
+    font-weight: 500;
+}
+.aipm-prompt-actions .aipm-insert-button:hover {
+    background-color: var(--aipm-light-button-insert-hover-bg);
+}
+
+.aipm-prompt-actions .aipm-delete-button {
+    background-color: var(--aipm-light-button-delete-bg);
+    border-color: var(--aipm-light-button-delete-border);
+    color: var(--aipm-light-button-delete-text);
+}
+.aipm-prompt-actions .aipm-delete-button:hover {
+    background-color: var(--aipm-light-button-delete-hover-bg);
+}
+
+/* Dark Theme: Specific Action Button Colors */
+body.dark-theme .aipm-prompt-actions .aipm-insert-button {
+    background-color: var(--aipm-dark-button-insert-bg);
+    border-color: var(--aipm-dark-button-insert-border);
+    color: var(--aipm-dark-button-insert-text);
+}
+body.dark-theme .aipm-prompt-actions .aipm-insert-button:hover {
+    background-color: var(--aipm-dark-button-insert-hover-bg);
+}
+
+body.dark-theme .aipm-prompt-actions .aipm-delete-button {
+    background-color: var(--aipm-dark-button-delete-bg);
+    border-color: var(--aipm-dark-button-delete-border);
+    color: var(--aipm-dark-button-delete-text);
+}
+body.dark-theme .aipm-prompt-actions .aipm-delete-button:hover {
+    background-color: var(--aipm-dark-button-delete-hover-bg);
+}
+
+
+/* --- Add/Edit Form --- */
+.aipm-add-edit-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s;
+  color: var(--aipm-light-text);
+}
+
+/* Dark Theme: Form Label */
+body.dark-theme .aipm-add-edit-form label {
+    color: var(--aipm-dark-text);
+}
+
+.aipm-add-edit-form input[type="text"],
+.aipm-add-edit-form textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  box-sizing: border-box;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+  background-color: var(--aipm-light-input-bg);
+  color: var(--aipm-light-input-text);
+  border: 1px solid var(--aipm-light-border);
+}
+
+.aipm-add-edit-form input[type="text"]:focus,
+.aipm-add-edit-form textarea:focus {
+    outline: none;
+    border-color: var(--aipm-focus-ring-color);
+    box-shadow: 0 0 0 1px var(--aipm-focus-ring-color); /* Focus ring */
+}
+
+/* Dark Theme: Form Inputs */
+body.dark-theme .aipm-add-edit-form input[type="text"],
+body.dark-theme .aipm-add-edit-form textarea {
+    background-color: var(--aipm-dark-input-bg);
+    color: var(--aipm-dark-input-text);
+    border-color: var(--aipm-dark-border);
+}
+
+body.dark-theme .aipm-add-edit-form input[type="text"]:focus,
+body.dark-theme .aipm-add-edit-form textarea:focus {
+    /* Focus ring color might need adjustment based on dark theme specifics */
+    border-color: var(--aipm-dark-button-primary-bg); /* Use the primary button color */
+    box-shadow: 0 0 0 1px var(--aipm-dark-button-primary-bg);
+}
+
+
+.aipm-add-edit-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* --- Form Buttons (Save/Cancel) --- */
+.aipm-form-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 5px; /* Add some space above buttons */
+}
+
+/* Primary Save/Update Button */
+.aipm-add-edit-form button[type="submit"] {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  border: none;
+  transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+  background-color: var(--aipm-light-button-primary-bg);
+  color: var(--aipm-light-button-primary-text);
+}
+
+.aipm-add-edit-form button[type="submit"]:hover {
+  background-color: var(--aipm-light-button-primary-hover-bg);
+  box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+}
+
+/* Dark Theme: Primary Save/Update Button */
+body.dark-theme .aipm-add-edit-form button[type="submit"] {
+    background-color: var(--aipm-dark-button-primary-bg);
+    color: var(--aipm-dark-button-primary-text);
+}
+body.dark-theme .aipm-add-edit-form button[type="submit"]:hover {
+    background-color: var(--aipm-dark-button-primary-hover-bg);
+    box-shadow: none; /* Less shadow in dark theme */
+}
+
+
+/* Cancel Edit Button (styled like a secondary/text button) */
+.aipm-cancel-edit-button {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  border: 1px solid var(--aipm-light-button-secondary-border);
+  background-color: var(--aipm-light-button-secondary-bg);
+  color: var(--aipm-light-button-secondary-text);
+}
+.aipm-cancel-edit-button:hover {
+    background-color: var(--aipm-light-button-secondary-hover-bg);
+}
+
+/* Dark Theme: Cancel Edit Button */
+body.dark-theme .aipm-cancel-edit-button {
+    border-color: var(--aipm-dark-button-secondary-border);
+    background-color: var(--aipm-dark-button-secondary-bg);
+    color: var(--aipm-dark-button-secondary-text);
+}
+body.dark-theme .aipm-cancel-edit-button:hover {
+    background-color: var(--aipm-dark-button-secondary-hover-bg);
+}
+
+/* --- Misc --- */
+.aipm-edit-mode-indicator {
+    font-style: italic;
+    margin-bottom: 10px;
+    font-size: 12px;
+    transition: color 0.2s;
+    color: var(--aipm-light-text-secondary);
+}
+
+/* Dark Theme: Edit Indicator */
+body.dark-theme .aipm-edit-mode-indicator {
+    color: var(--aipm-dark-text-secondary);
+}
+
+/* No results message */
+.aipm-prompt-list li[style*="italic"] {
+    transition: color 0.2s;
+    color: var(--aipm-light-text-secondary);
+}
+body.dark-theme .aipm-prompt-list li[style*="italic"] {
+    color: var(--aipm-dark-text-secondary);
+}
